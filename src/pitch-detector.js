@@ -1,7 +1,7 @@
 (() => {
 const DEFAULT_CONFIG = Object.freeze({
   minFrequency: 120,
-  maxFrequency: 2200,
+  maxFrequency: 2600,
   rmsThreshold: 0.015,
   clarityThreshold: 0.78,
   stabilityWindowMs: 220,
@@ -100,6 +100,7 @@ class BrowserPitchDetector {
     this.callbacks = callbacks; this.config = { ...DEFAULT_CONFIG, ...options };
     this.stream = null; this.context = null; this.source = null; this.analyser = null; this.frame = null;
     this.stabilizer = new PitchStabilizer(this.config); this.running = false; this.starting = false;
+    this.requestId = 0;
   }
   async start() {
     if (this.running || this.starting) return;
@@ -107,15 +108,29 @@ class BrowserPitchDetector {
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
     if (!AudioContextClass) throw new Error("unsupported");
     this.starting = true;
+    const requestId = ++this.requestId;
     try {
-      this.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }, video: false });
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }, video: false });
+      if (requestId !== this.requestId) {
+        stream.getTracks().forEach((track) => track.stop());
+        return;
+      }
+      this.stream = stream;
       this.context = new AudioContextClass(); await this.context.resume();
+      if (requestId !== this.requestId) return;
       this.source = this.context.createMediaStreamSource(this.stream); this.analyser = this.context.createAnalyser();
       this.analyser.fftSize = 4096; this.analyser.smoothingTimeConstant = 0; this.source.connect(this.analyser);
       this.stream.getAudioTracks().forEach((track) => track.addEventListener("ended", () => { if (this.running) this.fail(new Error("disconnected")); }, { once: true }));
       this.running = true; this.stabilizer.reset(); this.callbacks.onState?.("listening"); this.process();
-    } catch (error) { await this.stop(); throw error; }
-    finally { this.starting = false; }
+    } catch (error) {
+      if (requestId !== this.requestId) return;
+      const cleanup = this.stop();
+      const cleanupId = this.requestId;
+      await cleanup;
+      if (cleanupId === this.requestId) throw error;
+    } finally {
+      if (requestId === this.requestId) this.starting = false;
+    }
   }
   process() {
     if (!this.running) return;
@@ -123,17 +138,24 @@ class BrowserPitchDetector {
     const estimate = detectFundamentalFrequency(samples, this.context.sampleRate, this.config);
     const stable = estimate ? this.stabilizer.add(frequencyToPitch(estimate.frequency), performance.now()) : this.stabilizer.add(null);
     stable ? this.callbacks.onPitch?.({ ...stable, rms: estimate.rms, clarity: estimate.clarity }) : this.callbacks.onWaiting?.();
-    this.frame = requestAnimationFrame(() => this.process());
+    if (this.running) this.frame = requestAnimationFrame(() => this.process());
   }
-  async fail(error) { await this.stop(); this.callbacks.onError?.(error); }
+  async fail(error) {
+    const cleanup = this.stop();
+    const requestId = this.requestId;
+    await cleanup;
+    if (requestId === this.requestId) this.callbacks.onError?.(error);
+  }
   async stop() {
+    const requestId = ++this.requestId;
     this.running = false; this.starting = false;
     if (this.frame !== null) cancelAnimationFrame(this.frame); this.frame = null;
     this.stream?.getTracks().forEach((track) => track.stop());
     try { this.source?.disconnect(); } catch { /* Already disconnected. */ }
-    if (this.context && this.context.state !== "closed") { try { await this.context.close(); } catch { /* Ignore shutdown errors. */ } }
+    const context = this.context;
     this.stream = null; this.context = null; this.source = null; this.analyser = null; this.stabilizer.reset();
-    this.callbacks.onState?.("idle");
+    if (context && context.state !== "closed") { try { await context.close(); } catch { /* Ignore shutdown errors. */ } }
+    if (requestId === this.requestId) this.callbacks.onState?.("idle");
   }
 }
 

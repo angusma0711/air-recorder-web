@@ -1,5 +1,10 @@
 (() => {
 const VEXFLOW_PITCH_MAP = Object.freeze({
+  C4: "c/4",
+  "C#4": "c#/4",
+  D4: "d/4",
+  "D#4": "d#/4",
+  E4: "e/4",
   F4: "f/4",
   "F#4": "f#/4",
   G4: "g/4",
@@ -73,7 +78,7 @@ function renderError(container, message) {
   container.append(error);
 }
 
-function renderNotation(container, pitchId) {
+function renderNotation(container, pitchId, octaveUp = false) {
   const vexKey = VEXFLOW_PITCH_MAP[pitchId];
   if (!vexKey) {
     renderError(container, `未能顯示音高 ${pitchId}。`);
@@ -96,7 +101,7 @@ function renderNotation(container, pitchId) {
     renderer.resize(width, height);
     const context = renderer.getContext();
     const stave = new Stave(12, 34, width - 24);
-    stave.addClef("treble").setContext(context).draw();
+    stave.addClef("treble", "default", octaveUp ? "8va" : undefined).setContext(context).draw();
 
     const note = new StaveNote({ clef: "treble", keys: [vexKey], duration: "q" });
     note.setStemDirection(getStemDirection(pitchId, Stem));
@@ -123,7 +128,7 @@ function renderNotation(container, pitchId) {
 
 function renderAllNotation(scope = document) {
   scope.querySelectorAll("[data-notation-pitch]").forEach((container) => {
-    renderNotation(container, container.dataset.notationPitch);
+    renderNotation(container, container.dataset.notationPitch, container.hasAttribute("data-notation-octave-up"));
   });
 }
 

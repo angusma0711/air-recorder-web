@@ -1,6 +1,7 @@
 (() => {
 const translations = Object.freeze({
   zh: Object.freeze({
+    staffAltOctaveUp: "五線譜上的 {note}，實際音高 {sounding}",
     playDemo: "▶ 聆聽直笛示範", stopDemo: "■ 停止示範", synthDemo: "合成直笛音色 · A4 = 440 Hz；播放時停止音高偵測。", demoUnavailable: "未能播放聲音，請再次點按播放。",
     skip: "跳至主要內容", brandMark: "音樂學習工具", tagline: "看音符・懂指法・吹奏・檢查音高",
     chooseRecorder: "選擇你的直笛", chooseRecorderBoth: "選擇你的直笛 / Choose your recorder", language: "語言 / Language",
@@ -42,6 +43,7 @@ const translations = Object.freeze({
     answerFirst: "完成本題後便可檢查目標音高。", localPrivacy: "只在本機即時分析；不會錄音、儲存或上載。"
   }),
   en: Object.freeze({
+    staffAltOctaveUp: "{note} on the staff, sounds {sounding}",
     playDemo: "▶ Hear Recorder Demo", stopDemo: "■ Stop Demo", synthDemo: "Synthesised recorder tone · A4 = 440 Hz; pitch detection stops during playback.", demoUnavailable: "Audio unavailable. Please press play again.",
     skip: "Skip to main content", brandMark: "Music Learning Tool", tagline: "See · Finger · Play · Check",
     chooseRecorder: "Choose your recorder", chooseRecorderBoth: "選擇你的直笛 / Choose your recorder", language: "語言 / Language",

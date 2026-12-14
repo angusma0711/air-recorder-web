@@ -1,0 +1,274 @@
+:root {
+  --ink: #263933;
+  --muted: #485b51;
+  --paper: #f5ead8;
+  --card: #fff8ea;
+  --line: #ddcbb0;
+  --blue: #175358;
+  --blue-dark: #123f43;
+  --teal-soft: #e2eee6;
+}
+
+.mission-shell {
+  min-height: 100dvh;
+  background: #112f37;
+  color: #fff4df;
+  padding: 0 clamp(.65rem, 3vw, 2.75rem) 2rem;
+}
+.mission-header, .mission-main { width: min(100%, 1220px); margin-inline: auto; }
+.mission-header, .mission-header > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.mission-header { justify-content: space-between; min-height: 4.25rem; padding: .5rem 0; }
+.mission-brand { font-weight: 850; letter-spacing: .08em; }
+.mission-header .language-control { background: #f8ead0; color: #243e3e; }
+.mission-header .mission-quiet { color: #fff4df; }
+.planet-recorder {
+  min-height: 2.75rem;
+  max-width: 100%;
+  padding: .45rem .65rem;
+  border: 2px solid #64817b;
+  border-radius: .65rem;
+  color: #fff4df;
+  background: #20464b;
+}
+.planet-map {
+  width: min(100%, 1220px);
+  margin: 0 auto .75rem;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: .5rem;
+}
+.planet-stop {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: .55rem;
+  min-height: 3.65rem;
+  padding: .5rem;
+  border: 2px solid #73968d;
+  border-radius: .8rem;
+  color: #fff4df;
+  background: #20464b;
+  text-align: left;
+  cursor: pointer;
+}
+.planet-stop[aria-current="page"] { border-color: #ffc951; background: #315357; }
+.planet-stop strong, .planet-stop small { display: block; overflow-wrap: anywhere; }
+.planet-stop small { font-size: .8rem; color: #f5e4cb; }
+.planet-orb {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--planet-paper);
+  color: #302413;
+  font-weight: 850;
+  box-shadow: inset -.2rem -.22rem #42280933;
+}
+.planet-repair { --planet-paper: #ffd17a; }
+.planet-learn { --planet-paper: #bce4ca; }
+.planet-fingering { --planet-paper: #ffd3aa; }
+.planet-identify { --planet-paper: #d9cef9; }
+.planet-staff { --planet-paper: #b7e2f0; }
+.planet-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .7rem;
+  padding: .8rem 1rem;
+  border-radius: 1rem;
+  background: var(--planet-paper);
+  color: #302413;
+  margin-bottom: .75rem;
+}
+.planet-heading h1, .planet-heading p { margin: 0; }
+.planet-practice .workspace-card { color: var(--ink); height: auto; }
+.planet-practice .v21-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.planet-stats { margin-top: .8rem; }
+.planet-tip {
+  position: fixed;
+  z-index: 15;
+  top: .65rem;
+  right: .65rem;
+  width: min(24rem, calc(100vw - 1.3rem));
+  max-height: calc(100dvh - 1.3rem);
+  overflow: auto;
+  padding: .75rem 1rem;
+  border: 2px solid #ba935b;
+  border-radius: 1rem;
+  background: #fff2d9;
+  color: #302413;
+  box-shadow: 0 .6rem 2.3rem #15272875;
+}
+.planet-tip-header { display: flex; gap: .5rem; align-items: center; justify-content: space-between; }
+.planet-tip-header h2 { margin: 0; font-size: 1.15rem; }
+.planet-tip-header button { flex-shrink: 0; padding-inline: .6rem; }
+.planet-tip .staff-wrap { margin: .5rem 0 0; width: 100%; }
+.planet-tip .notation-container svg { max-height: 6.25rem; }
+.planet-tip-fingers .recorder-shell { display: block; width: 100%; }
+.planet-tip-fingers .recorder-svg { max-height: 11rem; }
+.planet-tip-fingers .fingering-summary, .planet-tip-fingers .finger-legend { display: none; }
+.planet-tip-fingers .legend { font-size: .88rem; margin: 0; gap: .55rem; }
+.planet-tip ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem .55rem; padding: 0; margin: .6rem 0 0; list-style: none; line-height: 1.3; }
+.planet-tip p { margin: .4rem 0 0; font-size: .92rem; }
+
+.moon-stage {
+  position: relative;
+  min-height: clamp(21rem, 44vw, 36rem);
+  background: #214d51 url("assets/paper-moon.jpg") center 45% / cover no-repeat;
+  border: 1px solid #ba935b;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  display: grid;
+  align-items: end;
+}
+.moon-heading {
+  position: absolute;
+  top: 1.15rem;
+  left: 1.15rem;
+  background: #fff2d9;
+  color: #39301f;
+  padding: .65rem 1rem;
+  border-radius: .85rem;
+  box-shadow: 0 .24rem 0 #b7783e;
+}
+.moon-heading h1, .intro-paper h1 { margin: 0; font-size: clamp(1.55rem, 4vw, 3.45rem); line-height: 1.15; }
+.moon-heading p, .intro-paper p { margin: .4rem 0 0; }
+.mission-intro { align-items: center; padding: 1rem; }
+.intro-paper {
+  width: min(52%, 37rem);
+  margin: 2.25rem 3% 2.25rem auto;
+  padding: clamp(1.25rem, 3.5vw, 2.5rem);
+  background: #fff2d9;
+  color: #39301f;
+  border-radius: 1.25rem;
+  box-shadow: 0 .4rem 0 #b7783e, 0 .9rem 2rem #122a3b44;
+  display: grid;
+  gap: .75rem;
+  justify-items: start;
+}
+.intro-paper label { font-weight: 750; margin-top: .5rem; }
+.intro-paper select { min-height: 3rem; width: 100%; max-width: 100%; border: 2px solid #947246; border-radius: .65rem; padding: .4rem .55rem; color: inherit; background: #fffaf0; }
+.station-map {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 59%;
+  margin: 0 4% 5% auto;
+  padding: 0;
+  gap: clamp(.4rem, 2.5vw, 1.7rem);
+  align-items: end;
+}
+.station {
+  position: relative;
+  min-width: 0;
+  text-align: center;
+  color: #2e2618;
+  background: #fff1d5;
+  border: .21rem solid #96754d;
+  border-radius: .85rem;
+  padding: .7rem .2rem .45rem;
+  box-shadow: 0 .4rem 0 #704a34, 0 .75rem 1rem #1b323744;
+}
+.station.current { border-color: #ac640b; outline: .18rem solid #ffe47c; outline-offset: .21rem; }
+.station.upcoming { background: #e6d8c2; }
+.station.lit { background: #ffdc8a; border-color: #96601d; }
+.station strong { display: block; font-size: clamp(1.25rem, 4.6vw, 3.75rem); line-height: 1.05; }
+.station small { display: block; font-weight: 700; margin-top: .28rem; line-height: 1.25; }
+.station-lamp {
+  display: grid;
+  place-items: center;
+  width: min(72%, 4.3rem);
+  aspect-ratio: 1.15;
+  margin: 0 auto .3rem;
+  border-radius: 55% 55% .32rem .32rem;
+  border: 3px solid #785539;
+  background: #b4a493;
+  color: #382d22;
+  font-size: clamp(1.15rem, 3.5vw, 2.35rem);
+  font-weight: 900;
+  line-height: 1;
+}
+.station.lit .station-lamp { background: #ffba41; color: #532d11; box-shadow: 0 0 1.3rem #ffcc5daa; }
+
+.mission-console {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .85rem 1.3rem;
+  margin-top: .85rem;
+  padding: 1rem clamp(.8rem, 3vw, 1.55rem);
+  border: 2px solid #bd9259;
+  border-radius: 1rem;
+  color: #332819;
+  background: #fff2d9;
+}
+.mission-console h2 { margin: 0; font-size: clamp(1.2rem, 2.6vw, 1.7rem); }
+.mission-console p { margin: .35rem 0 0; }
+.mission-console p:empty { display: none; }
+.mission-actions, .mission-support-actions { display: flex; gap: .6rem; flex-wrap: wrap; }
+.mission-primary, .mission-secondary, .mission-quiet {
+  min-height: 2.75rem;
+  border-radius: .65rem;
+  padding: .55rem .95rem;
+  font-weight: 800;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+.mission-primary { background: #ffc951; color: #302413; border-color: #9d5d16; box-shadow: 0 .19rem 0 #9d5d16; }
+.mission-secondary { background: #195557; color: #fff8e6; border-color: #163d3d; box-shadow: 0 .19rem 0 #163d3d; }
+.mission-quiet { color: #fff4df; background: #20464b; border-color: #64817b; }
+.mission-primary:disabled, .mission-secondary:disabled { cursor: wait; opacity: .7; }
+.mission-support { margin-top: .8rem; }
+.mission-support-actions { margin-bottom: .8rem; }
+.mission-guide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: .65rem;
+  border-radius: 1rem;
+  padding: 1rem;
+  background: #fff2d9;
+  color: var(--ink);
+}
+.mission-guide .staff-wrap { flex: 1 1 16rem; max-width: 24rem; }
+.mission-guide .written-guide { flex: 1 1 15rem; max-width: 25rem; }
+.mission-guide .written-guide li { font-size: .86rem; }
+.mission-fingers { text-align: center; width: min(100%, 22rem); }
+.mission-fingers .recorder-svg { max-height: 17rem; }
+.mission-guide .finger-legend { display: grid; }
+.mission-shell .teacher-settings { color: var(--ink); }
+@media (max-width: 900px) {
+  .planet-practice .v21-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .planet-practice .assist-column { grid-column: 1 / -1; }
+}
+
+@media (max-width: 620px) {
+  .planet-map { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .planet-stop:first-child { grid-column: 1 / -1; }
+  .planet-stop { min-height: 2.8rem; }
+  .planet-practice .v21-grid { grid-template-columns: minmax(0, 1fr); }
+  .planet-tip-fingers .recorder-svg { max-height: min(9.5rem, 24dvh); }
+  .mission-header { align-items: flex-start; padding-bottom: .65rem; }
+  .mission-header > div { gap: .35rem; }
+  .mission-header .mission-quiet { padding-inline: .55rem; }
+  .moon-stage { min-height: 0; padding-top: 64%; background-size: 100% auto; background-position: center top; }
+  .moon-heading { top: .5rem; left: .5rem; padding: .35rem .55rem; }
+  .moon-heading p { margin-top: .18rem; font-size: .83rem; }
+  .station-map { width: auto; margin: -1.5rem .6rem .7rem; }
+  .station { min-height: 5.5rem; }
+  .station-lamp { width: 2.3rem; }
+  .mission-intro { padding: 58% .75rem .85rem; }
+  .intro-paper { width: 100%; margin: 0 auto; padding: 1rem; }
+  .mission-actions { width: 100%; }
+  .mission-actions button { flex: 1 1 8rem; }
+}

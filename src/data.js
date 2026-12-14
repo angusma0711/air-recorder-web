@@ -178,6 +178,7 @@ function buildNotes(system, sourceRows) {
     const [sourceName, thumb, fingerString, alternatives = []] = row;
     const midi = system.startMidi + index;
     const pitchId = pitchIdFromMidi(midi);
+    const writtenPitchId = pitchIdFromMidi(midi - (system.instrument === "soprano" ? 12 : 0));
     if (pitchId.replace(/\d$/, "") !== sourceName) {
       throw new Error(`Source pitch order mismatch for ${system.id}: ${sourceName}/${pitchId}`);
     }
@@ -187,7 +188,8 @@ function buildNotes(system, sourceRows) {
       noteName: pitchId.replace("#", "♯").replace(/\d$/, ""),
       pitchId,
       midi,
-      displayLabel: pitchId.replace("#", "♯"),
+      writtenPitchId,
+      displayLabel: writtenPitchId.replace("#", "♯"),
       fingering: fingeringFrom(thumb, fingerString),
       alternateFingerings: alternatives.map(([altThumb, altString]) => fingeringFrom(altThumb, altString)),
       source: system.source

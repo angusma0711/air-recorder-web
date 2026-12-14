@@ -438,7 +438,8 @@ h1, h2, h3, p { margin-top: 0; }
 .hole { stroke: var(--ink); stroke-width: 2.5; transition: fill 150ms ease, transform 150ms ease; }
 .hole.open { fill: white; }
 .hole.closed { fill: var(--ink); }
-.hole.half { fill: url(#half-hole-fill); }
+.hole.half { fill: url(#half-hole-fill-main); }
+.planet-tip .hole.half { fill: url(#half-hole-fill-tip); }
 .hole.wrong { stroke: var(--error); stroke-width: 6; filter: drop-shadow(0 0 4px rgba(180, 35, 24, 0.35)); }
 .hole-button { cursor: pointer; }
 .hole-button:hover .hole, .hole-button:focus .hole { stroke: var(--gold); stroke-width: 4; }
