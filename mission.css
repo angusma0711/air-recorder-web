@@ -10,10 +10,19 @@
 }
 
 .mission-shell {
+  position: relative;
+  isolation: isolate;
   min-height: 100dvh;
-  background: #112f37;
   color: #fff4df;
   padding: 0 clamp(.65rem, 3vw, 2.75rem) 2rem;
+}
+.mission-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: #e7c79d url("assets/paper-moon.jpg") center center / cover no-repeat;
 }
 .mission-header, .mission-main { width: min(100%, 1220px); margin-inline: auto; }
 .mission-header, .mission-header > div {
@@ -23,7 +32,14 @@
   gap: .5rem;
 }
 .mission-header { justify-content: space-between; min-height: 4.25rem; padding: .5rem 0; }
-.mission-brand { font-weight: 850; letter-spacing: .08em; }
+.mission-brand {
+  padding: .5rem .7rem;
+  border-radius: .65rem;
+  background: #fff2d9;
+  color: #39301f;
+  font-weight: 850;
+  letter-spacing: .08em;
+}
 .mission-header .language-control { background: #f8ead0; color: #243e3e; }
 .mission-header .mission-quiet { color: #fff4df; }
 .planet-recorder {
@@ -90,7 +106,13 @@
 .planet-heading h1, .planet-heading p { margin: 0; }
 .planet-practice .workspace-card { color: var(--ink); height: auto; }
 .planet-practice .v21-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.planet-stats { margin-top: .8rem; }
+.planet-stats {
+  margin-top: .8rem;
+  padding: .6rem .85rem;
+  border-radius: .8rem;
+  color: #39301f;
+  background: #fff2d9;
+}
 .planet-tip {
   position: fixed;
   z-index: 15;
@@ -120,11 +142,7 @@
 
 .moon-stage {
   position: relative;
-  min-height: clamp(21rem, 44vw, 36rem);
-  background: #214d51 url("assets/paper-moon.jpg") center 45% / cover no-repeat;
-  border: 1px solid #ba935b;
-  border-radius: 1.5rem;
-  overflow: hidden;
+  min-height: clamp(14rem, 49dvh, 34rem);
   display: grid;
   align-items: end;
 }
@@ -140,7 +158,7 @@
 }
 .moon-heading h1, .intro-paper h1 { margin: 0; font-size: clamp(1.55rem, 4vw, 3.45rem); line-height: 1.15; }
 .moon-heading p, .intro-paper p { margin: .4rem 0 0; }
-.mission-intro { align-items: center; padding: 1rem; }
+.mission-intro { min-height: 74dvh; align-items: center; padding: 1rem; }
 .intro-paper {
   width: min(52%, 37rem);
   margin: 2.25rem 3% 2.25rem auto;
@@ -247,12 +265,16 @@
 .mission-fingers .recorder-svg { max-height: 17rem; }
 .mission-guide .finger-legend { display: grid; }
 .mission-shell .teacher-settings { color: var(--ink); }
+@media (min-width: 1100px) {
+  .planet-practice { width: min(72%, 1030px); margin-right: max(0px, (100% - 1220px) / 2); }
+}
 @media (max-width: 900px) {
   .planet-practice .v21-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .planet-practice .assist-column { grid-column: 1 / -1; }
 }
 
 @media (max-width: 620px) {
+  .mission-shell::before { background-position: 27% center; }
   .planet-map { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .planet-stop:first-child { grid-column: 1 / -1; }
   .planet-stop { min-height: 2.8rem; }
@@ -261,13 +283,13 @@
   .mission-header { align-items: flex-start; padding-bottom: .65rem; }
   .mission-header > div { gap: .35rem; }
   .mission-header .mission-quiet { padding-inline: .55rem; }
-  .moon-stage { min-height: 0; padding-top: 64%; background-size: 100% auto; background-position: center top; }
+  .moon-stage { min-height: 0; padding-top: clamp(8rem, 28dvh, 13rem); }
   .moon-heading { top: .5rem; left: .5rem; padding: .35rem .55rem; }
   .moon-heading p { margin-top: .18rem; font-size: .83rem; }
-  .station-map { width: auto; margin: -1.5rem .6rem .7rem; }
+  .station-map { width: auto; margin: 0 .35rem .7rem; }
   .station { min-height: 5.5rem; }
   .station-lamp { width: 2.3rem; }
-  .mission-intro { padding: 58% .75rem .85rem; }
+  .mission-intro { padding: 40dvh .75rem .85rem; }
   .intro-paper { width: 100%; margin: 0 auto; padding: 1rem; }
   .mission-actions { width: 100%; }
   .mission-actions button { flex: 1 1 8rem; }

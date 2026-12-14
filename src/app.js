@@ -5,7 +5,7 @@ const { renderAllNotation } = globalThis.AirRecorderNotation;
 const { translate } = globalThis.AirRecorderI18n;
 const { buildWrittenFingeringGuide } = globalThis.AirRecorderFingeringGuide;
 const { BrowserPitchDetector, comparePitch } = globalThis.AirRecorderPitch;
-const { orderMissionNotes, getMissionRound } = globalThis.AirRecorderMission;
+const { getMissionNotes } = globalThis.AirRecorderMission;
 
 const root = document.querySelector("#app");
 const demoSound = new globalThis.AirRecorderSound.RecorderSound(() => render());
@@ -126,7 +126,7 @@ function render() {
   }
   requestAnimationFrame(() => { renderAllNotation(root); const dialog = root.querySelector("#lesson-settings-dialog"); if (state.settingsOpen && dialog && !dialog.open) dialog.showModal(); });
 }
-function missionNotes() { return orderMissionNotes(activeNotes()); }
+function missionNotes() { return getMissionNotes(activeNotes()); }
 function resetMission() {
   state.mission = { index: 0, cleared: false, manual: false };
   state.hintOpen = false;
@@ -192,11 +192,8 @@ function renderMission() {
   const notes = missionNotes();
   const note = notes[mission.index];
   const count = mission.index + Number(mission.cleared);
-  const round = getMissionRound(notes, note ? mission.index : Math.max(0, notes.length - 1));
-  const roundStart = Math.floor((note ? mission.index : notes.length - 1) / 3) * 3;
-  const stations = round.map((item, index) => {
-    const globalIndex = roundStart + index;
-    const status = globalIndex < count ? "lit" : globalIndex === mission.index ? "current" : "upcoming";
+  const stations = notes.map((item, index) => {
+    const status = index < count ? "lit" : index === mission.index ? "current" : "upcoming";
     return `<li class="station ${status}" ${status === "current" ? 'aria-current="step"' : ""}>
       <span class="station-lamp" aria-hidden="true">${status === "lit" ? "✦" : "○"}</span>
       <strong>${item.displayLabel}</strong><small>${gameText(status)}</small>
@@ -206,7 +203,7 @@ function renderMission() {
     <main id="main-content" class="mission-main">
       <section class="moon-stage" aria-labelledby="mission-title">
         <div class="moon-heading"><h1 id="mission-title">${gameText("game")}</h1>
-          <p>${gameText("chapter", { number: roundStart / 3 + 1 })} · ${gameText("progress", { count, total: notes.length })}</p>
+          <p>${gameText("progress", { count, total: notes.length })}</p>
         </div>
         <ol class="station-map">${stations}</ol>
       </section>
@@ -228,7 +225,7 @@ function missionConsole(note, total) {
   else if (heard) message = gameText("different", { note: heard });
   else if (running) message = gameText("listening");
   if (mission.manual) message = state.feedback?.text || gameText("fingerPrompt");
-  const nextLabel = mission.index + 1 === total ? "finish" : (mission.index + 1) % 3 === 0 ? "nextRound" : "next";
+  const nextLabel = mission.index + 1 === total ? "finish" : "next";
   const actions = mission.cleared
     ? `<button class="mission-primary" type="button" data-action="next-station">${gameText(nextLabel)}</button>`
     : `<button class="mission-secondary" type="button" data-action="play-demo" ${requesting ? "disabled" : ""}>${gameText(demoSound.playing ? "stopDemo" : "listen")}</button>
