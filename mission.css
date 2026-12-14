@@ -55,7 +55,7 @@
   width: min(100%, 1220px);
   margin: 0 auto .75rem;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: .5rem;
 }
 .planet-stop {
@@ -86,7 +86,6 @@
   font-weight: 850;
   box-shadow: inset -.2rem -.22rem #42280933;
 }
-.planet-repair { --planet-paper: #ffd17a; }
 .planet-learn { --planet-paper: #bce4ca; }
 .planet-fingering { --planet-paper: #ffd3aa; }
 .planet-identify { --planet-paper: #d9cef9; }

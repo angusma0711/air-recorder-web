@@ -10,7 +10,7 @@ const { getMissionNotes } = globalThis.AirRecorderMission;
 const root = document.querySelector("#app");
 const demoSound = new globalThis.AirRecorderSound.RecorderSound(() => render());
 let demoError = false;
-const planets = { repair: "✦", learn: "♪", fingering: "●", identify: "?", staff: "譜" };
+const planets = { learn: "♪", fingering: "●", identify: "?", staff: "譜" };
 const progress = new Map();
 
 const stored = loadPreferences();
@@ -22,7 +22,7 @@ const activeBySystem = Object.fromEntries(Object.keys(RECORDER_SYSTEMS).map((id)
 
 const state = {
   screen: "setup", language: loadLanguage(), systemId: RECORDER_SYSTEMS[stored.systemId] ? stored.systemId : "baroque",
-  activeBySystem, settingsOpen: false, mode: "repair",
+  activeBySystem, settingsOpen: false, mode: "learn",
   input: createOpenFingering(), feedback: null, differences: [],
   detector: { status: "idle", reading: null, errorKey: null },
   mission: null,
@@ -107,7 +107,7 @@ function render() {
 }
 function missionNotes() { return state.mission.notes; }
 function resetMission() {
-  const notes = getMissionNotes(activeNotes(), state.mode);
+  const notes = getMissionNotes(activeNotes());
   state.mission = { notes, index: 0, cleared: false, manual: ["fingering", "staff"].includes(state.mode) };
   progress.set(state.mode, state.mission);
   resetMissionInput();
