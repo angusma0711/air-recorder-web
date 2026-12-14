@@ -170,7 +170,7 @@ function hintPanel(note) {
     <div class="planet-tip-header"><h2 id="planet-tip-title">${gameText("hintTitle", { note: note.displayLabel })}</h2>
     <button class="mission-quiet" type="button" data-action="close-tip">${gameText("closeHint")}</button></div>
     ${notationHtml(note)}
-    <div class="planet-tip-fingers">${recorderSvg(note.fingering, false, [], "tip")}</div>
+    <div class="planet-tip-fingers">${recorderImage(note.fingering)}</div>
     ${shortLines ? `<ul>${shortLines}</ul>` : ""}<p>${gameText(keyLines.length ? "otherHoles" : "allOpen")}</p>
   </aside>`;
 }
@@ -206,20 +206,31 @@ function challenge(note) {
   const showPattern = state.mode === "identify" || state.mode === "learn";
   const staff = state.mode === "staff" ? notationHtml(note) : "";
   if (!manual && !showPattern && !staff) return "";
-  const pattern = manual ? state.input : note.fingering;
-  const pads = ["thumb", ...HOLE_KEYS].map(key => {
-    const value = key === "thumb" ? pattern.thumb : pattern.holes[key];
-    const meta = HOLE_METADATA[key];
-    const name = meta.shortLabel + (meta.side ? (meta.side === "left" ? "‹" : "›") : "");
-    const label = holeLabel(key) + " · " + stateText(value);
-    const tag = manual ? "button" : "span";
-    const cue = state.mode === "learn" && manual && (key === "thumb" ? note.fingering.thumb : note.fingering.holes[key]) !== value;
-    return `<${tag} ${manual ? 'type="button" data-action="toggle-hole" data-hole="' + key + '"' : 'role="img"'}
-      class="pad ${meta.hand} ${value} ${state.differences.some(item => item.key === key) ? "miss" : cue ? "cue" : ""}" aria-label="${label}">
-      <b>${stateSymbol(value)}</b>${name}</${tag}>`;
-  });
-  return `<div class="challenge">${staff}${manual || showPattern ? `<div class="pads">
-    <div>${pads.slice(0,4).join("")}</div><div>${pads.slice(4).join("")}</div></div>` : ""}</div>`;
+  const instrument = manual || showPattern ? recorderImage(manual ? state.input : note.fingering, manual, note.fingering) : "";
+  return `<div class="challenge">${staff}${instrument}</div>`;
+}
+
+// The playable shaft of maple-recorder.png runs from 34% to 90% of its height.
+function recorderImage(pattern, interactive = false, target = null) {
+  const tag = interactive ? "button" : "span";
+  const holes = ["thumb", ...HOLE_KEYS].map(key => {
+    const { hand, finger, hole, side } = HOLE_METADATA[key];
+    const read = fingering => key === "thumb" ? fingering.thumb : fingering.holes[key];
+    const value = read(pattern);
+    const cue = interactive && state.mode === "learn" && read(target) !== value;
+    const wrong = interactive && state.differences.some(item => item.key === key);
+    const label = [t(`finger_${hand}_${finger}`), holeLabel(key), stateText(value)].join(" · ");
+    const action = interactive ? `type="button" data-action="toggle-hole" data-hole="${key}"` : 'role="img"';
+    const y = key === "thumb" ? 35 : 38 + (hole - 1) * 8;
+    return `<${tag} ${action} aria-label="${label}" style="top:${y}%"
+      class="tone-hole ${key === "thumb" ? "back" : ""} ${side || ""} ${value} ${wrong ? "miss" : cue ? "cue" : ""}">
+      ${key === "thumb" ? `<span>${gameText("thumbBack")}</span>` : ""}
+    </${tag}>`;
+  }).join("");
+  return `<div class="instrument" role="group" aria-label="${t(interactive ? "interactiveDiagram" : "recorderDiagram")}">
+    <img src="assets/maple-recorder.png" alt="" draggable="false">
+    ${holes}
+  </div>`;
 }
 
 function missionConsole(note, total) {
@@ -291,19 +302,6 @@ function notationHtml(note) {
   return `<div class="staff-wrap"><div class="notation-container" data-notation-pitch="${note.writtenPitchId}" ${octaveUp ? "data-notation-octave-up" : ""} role="img" aria-label="${label}"></div></div>`;
 }
 function holeLabel(key) { if (key === "thumb") return t("thumb"); const number = Number(key.match(/\d/)[0]); if (key.endsWith("l")) return t("splitLeft", { number }); if (key.endsWith("r")) return t("splitRight", { number }); return t("hole", { number }); }
-function recorderSvg(fingering, interactive, wrongKeys = [], diagramId = "main") {
-  const wrong = new Set(wrongKeys); const holes = [["h1",140,105],["h2",140,145],["h3",140,185],["h4",140,225],["h5",140,265],["h6l",124,310],["h6r",156,310],["h7l",124,355],["h7r",156,355]];
-  const thumb = holeSvg("thumb", 55, 115, fingering.thumb, interactive, wrong.has("thumb"));
-  const front = holes.map(([key, x, y]) => holeSvg(key, x, y, fingering.holes[key], interactive, wrong.has(key))).join("");
-  const codes = `<text class="finger-code left" x="15" y="120">LT</text>${[["L1",170,110],["L2",170,150],["L3",170,190],["R1",85,230],["R2",85,270],["R3",82,315],["R4",82,360]].map(([code,x,y]) => `<text class="finger-code ${code[0] === "L" ? "left" : "right"}" x="${x}" y="${y}">${code}</text>`).join("")}`;
-  const logicalKeys = ["thumb","h1","h2","h3","h4","h5","h6l","h7l"];
-  const summary = logicalKeys.map((key) => { const meta = HOLE_METADATA[key]; const value = key === "thumb" ? fingering.thumb : key === "h6l" || key === "h7l" ? splitState(fingering, meta.hole) : fingering.holes[key]; return `<span class="${meta.hand}"><strong>${meta.shortLabel}</strong> ${stateSymbol(value)}</span>`; }).join("");
-  return `<div class="recorder-shell"><svg class="recorder-svg" viewBox="0 0 280 420" role="${interactive ? "group" : "img"}" aria-label="${t(interactive ? "interactiveDiagram" : "recorderDiagram")}"><defs><linearGradient id="half-hole-fill-${diagramId}" x1="0" x2="1"><stop offset="50%" stop-color="#17324d"/><stop offset="50%" stop-color="#fff"/></linearGradient></defs><path class="recorder-body" d="M112 20 H168 L176 55 L164 78 L170 390 Q140 410 110 390 L116 78 L104 55 Z"/><path class="recorder-detail" d="M109 55 H171 M113 74 H167 M111 378 H169 M116 88 H164"/><line class="thumb-guide" x1="74" y1="115" x2="111" y2="115"/>${thumb}${front}${codes}<text class="hand-zone left" x="16" y="88">L ${t("leftHand")}</text><text class="hand-zone right" x="188" y="235">R ${t("rightHand")}</text></svg><div class="fingering-summary" aria-label="${t("holeStates")}">${summary}</div><div class="legend" aria-label="${t("legend")}"><span>● ${t("closed")}</span><span>○ ${t("open")}</span><span>◐ ${t("half")}</span></div><div class="finger-legend" aria-label="${t("handLegend")}">${fingerLegend()}</div></div>`;
-}
-function fingerLegend() { const keys = ["thumb","h1","h2","h3","h4","h5","h6l","h7l"]; return keys.map((key) => { const meta = HOLE_METADATA[key]; return `<span class="${meta.hand}"><b>${meta.shortLabel}</b> ${t(`finger_${meta.hand}_${meta.finger}`)}</span>`; }).join(""); }
-function holeSvg(key, x, y, value, interactive, isWrong) { const hand = HOLE_METADATA[key].hand; const circle = `<circle class="ownership-ring ${hand}" cx="${x}" cy="${y}" r="17"/><circle class="hole ${value} ${isWrong ? "wrong" : ""}" cx="${x}" cy="${y}" r="11"/>`; if (!interactive) return `<g class="hole-group ${hand}">${circle}</g>`; return `<g class="hole-button ${hand}" role="button" tabindex="0" data-action="toggle-hole" data-hole="${key}" aria-label="${holeLabel(key)}：${stateText(value)}，${t(hand === "left" ? "leftHand" : "rightHand")}，${HOLE_METADATA[key].shortLabel}"><circle cx="${x}" cy="${y}" r="24" fill="transparent"/>${circle}</g>`; }
-function splitState(fingering, number) { const left = fingering.holes[`h${number}l`]; const right = fingering.holes[`h${number}r`]; return left === right ? left : FINGER_STATES.HALF; }
-function stateSymbol(value) { return value === FINGER_STATES.CLOSED ? "●" : value === FINGER_STATES.HALF ? "◐" : "○"; }
 function stateText(value) { return t(value === FINGER_STATES.CLOSED ? "closed" : value === FINGER_STATES.HALF ? "half" : "open"); }
 function localizedFeedback(differences) { const first = differences[0]; const action = first.expected === "open" ? t("openAction") : first.expected === "half" ? t("halfAction") : t("closeAction"); return t("almost", { hole: holeLabel(first.key), action, more: differences.length > 1 ? t("moreHoles", { count: differences.length - 1 }) : "" }); }
 

@@ -111,10 +111,6 @@
 .planet-tip-header button { flex-shrink: 0; padding-inline: .6rem; }
 .planet-tip .staff-wrap { margin: .5rem 0 0; width: 100%; }
 .planet-tip .notation-container svg { max-height: 6.25rem; }
-.planet-tip-fingers .recorder-shell { display: block; width: 100%; }
-.planet-tip-fingers .recorder-svg { max-height: 11rem; }
-.planet-tip-fingers .fingering-summary, .planet-tip-fingers .finger-legend { display: none; }
-.planet-tip-fingers .legend { font-size: .88rem; margin: 0; gap: .55rem; }
 .planet-tip ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem .55rem; padding: 0; margin: .6rem 0 0; list-style: none; line-height: 1.3; }
 .planet-tip p { margin: .4rem 0 0; font-size: .92rem; }
 
@@ -233,17 +229,7 @@
 .moon-stage:has(.challenge) { align-content:center; gap:clamp(1rem,4dvh,3rem); padding-block:1rem; }
 .moon-stage:has(.challenge) .station-map { margin-block:0; }
 .challenge { display:flex; align-items:center; justify-content:center; gap:1rem; margin:0 4% 0 auto; width:59%; }
-.pads { padding:.65rem; border-radius:1rem; background:#fff2d9; box-shadow:0 .35rem #87532f; }
-.pads > div { display:flex; gap:.35rem; }
-.pads > div + div { margin-top:.4rem; }
-.pad { display:grid; place-items:center; width:clamp(2.6rem,4vw,3.7rem); min-height:3rem; padding:.2rem 0; font-size:.85rem; font-weight:bold; line-height:1.1; color:#164658; background:#e0f4fa; border:2px solid currentColor; border-radius:.8rem; }
-.pad.right { background:#ffebd8; color:#71381f; }
-.pad b { font-size:1.6rem; line-height:1; }
-button.pad { cursor:pointer; }
-.pad.closed { background:#195557; color:white; }
-.pad.cue { border-color:#8c5400; background:#ffda73; }
 .miss { background:#ffd9d1; border-color:#b42318; color:#882011; }
-.pad.miss { outline:3px solid #b42318; }
 .challenge .staff-wrap { margin:0; width:min(40%,15rem); }
 .mission-shell .notation-container { min-height:0; }
 .challenge .notation-container svg { max-height:20dvh; }
@@ -287,11 +273,8 @@ button.pad { cursor:pointer; }
   .challenge { flex-direction:column; gap:.45rem; }
   .challenge .staff-wrap { width:11rem; }
   .challenge .notation-container svg { max-height:14dvh; }
-  .pads { padding:.4rem; }
-  .pad { width:clamp(2.6rem,12vw,3.2rem); }
   .intro-paper { width:100%; margin:0; padding:1rem; }
   .mission-intro { align-items:end; padding:.5rem; }
-  .planet-tip-fingers .recorder-svg { max-height:24dvh; }
 }
 @media(max-height:700px) {
   .mission-header { padding:.25rem 0; }
@@ -321,9 +304,6 @@ button.pad { cursor:pointer; }
   .challenge { position:absolute; right:0; top:0; height:100%; width:61%; flex-direction:row; margin:0; gap:.35rem; }
   .challenge .staff-wrap { width:32%; }
   .challenge .notation-container svg { max-height:30dvh; }
-  .pad { width:clamp(2.05rem,5.4vw,2.8rem); min-height:2.55rem; font-size:.7rem; }
-  .pads { padding:.32rem; }
-  .pads > div { gap:.16rem; }
   .mission-console { flex-direction:row; flex-wrap:nowrap; text-align:left; }
   .mission-actions { width:auto; }
   .mission-actions button { flex:auto; font-size:.85rem; }
@@ -334,7 +314,6 @@ button.pad { cursor:pointer; }
   .planet-tip { width:min(95vw,38rem); display:grid; grid-template-columns:1fr 1fr; align-items:center; }
   .planet-tip-header,.planet-tip p { grid-column:1/-1; }
   .planet-tip-fingers { grid-row:2/4; grid-column:2; }
-  .planet-tip-fingers .recorder-svg { max-height:42dvh; }
 }
 @media(max-width:760px) {
   .planet-stop strong { font-size:.82rem; }
@@ -352,14 +331,11 @@ button.pad { cursor:pointer; }
   .moon-heading h1,.mission-console h2 { font-size:1.05rem; }
   .moon-stage:not(.mission-intro) { gap:.78rem; }
   .mission-console p { font-size:.82rem; }
-  .pad { min-height:2.65rem; padding:0; }
   .mission-actions button { font-size:.85rem; }
 }
 @media(max-width:360px) {
   .mission-header .mission-quiet { font-size:.78rem; padding-inline:.23rem; }
   .planet-stop strong { font-size:.74rem; }
-  .pad { width:2.5rem; }
-  .pads > div { gap:.22rem; }
 }
 @media(max-height:640px),(max-width:760px) {
   .teacher-settings .eyebrow { display:none; }
@@ -377,4 +353,82 @@ button.pad { cursor:pointer; }
   .teacher-settings .settings-header h2 { font-size:1rem; }
   .teacher-settings .dialog-actions { position:absolute; right:3.2rem; top:0; background:transparent; border:0; }
   .teacher-settings .stats { font-size:.75rem; }
+}
+
+/* Keep the instrument upright, using the whole stage height for the seven rows. */
+.moon-stage:has(.instrument) {
+  display:flex; flex-direction:column; align-items:flex-start; justify-content:space-between;
+  padding:.5rem; gap:1rem;
+}
+.challenge:has(.instrument) { display:contents; }
+.moon-stage:has(.instrument) .moon-heading { position:static; }
+.moon-stage:has(.instrument) .station-map { width:53%; margin:0 0 .6rem 7%; }
+.moon-stage:has(.instrument) .staff-wrap {
+  position:absolute; top:6%; left:32%; width:26%;
+}
+.moon-stage:has(.instrument) .notation-container svg { max-height:clamp(6rem,18dvh,12rem); }
+.instrument {
+  position:relative; isolation:isolate; container-type:size; overflow:hidden;
+  border-radius:1.6rem; background:#fff2d9;
+  box-shadow:0 .3rem #925623, 0 .6rem 1rem #38241344;
+  --axis:56%;
+}
+.challenge .instrument {
+  position:absolute; inset:0 1% 0 auto; width:36%; max-width:26rem;
+}
+.instrument img {
+  position:absolute; height:100%; width:clamp(16rem,75cqh,36rem); max-width:none;
+  top:0; left:var(--axis); transform:translateX(-50%); pointer-events:none;
+  user-select:none; -webkit-user-select:none;
+}
+.tone-hole {
+  position:absolute; left:var(--axis); transform:translate(-50%,-50%);
+  display:grid; place-items:center; padding:0; border:0; background:none;
+  width:clamp(3rem,12cqh,5rem); height:8%; color:#173346;
+  touch-action:manipulation; -webkit-appearance:none; appearance:none;
+}
+button.tone-hole { cursor:pointer; }
+.tone-hole::before {
+  content:""; width:clamp(.85rem,5.7cqh,2.65rem); aspect-ratio:1; box-sizing:border-box;
+  border-radius:50%; border:2px solid #513415; background:#fffaf0;
+  box-shadow:inset 0 2px 3px #62381055,0 1px 1px #fff8;
+}
+.tone-hole.closed::before { background:#132e41; border-color:white; }
+.tone-hole.half::before { background:linear-gradient(90deg,#132e41 50%,white 50%); }
+.tone-hole.left,.tone-hole.right { width:clamp(1.55rem,8cqh,3.6rem); }
+.tone-hole.left { transform:translate(-100%,-50%); justify-items:end; padding-right:1px; }
+.tone-hole.right { transform:translate(0,-50%); justify-items:start; padding-left:1px; }
+.tone-hole:is(.left,.right)::before { width:clamp(.72rem,4cqh,1.9rem); }
+.tone-hole.back { left:20%; width:36%; }
+.tone-hole.back span {
+  position:absolute; bottom:105%; text-align:center; line-height:1.15;
+  font-weight:800; font-size:clamp(.75rem,5cqw,1rem); color:#392909;
+}
+.tone-hole.back::after {
+  content:""; position:absolute; z-index:-1; left:50%; width:65%;
+  border-top:2px dashed #7a542a;
+}
+.tone-hole.cue::before { outline:3px solid #ffcd0b; box-shadow:0 0 0 5px #744510; }
+.tone-hole.miss::before { outline:3px solid #b41a12; }
+.tone-hole:focus-visible { outline:3px solid #1363aa; border-radius:1rem; }
+.planet-tip-fingers .instrument { height:min(37dvh,19rem); box-shadow:none; }
+@media(max-width:760px) and (min-height:501px) {
+  .challenge .instrument { width:49%; right:0; }
+  .moon-stage:has(.instrument) .moon-heading { display:block; max-width:47%; }
+  .moon-stage:has(.instrument) .station-map { width:45%; margin-left:0; gap:.45rem; }
+  .moon-stage:has(.instrument) .station small,.moon-stage:has(.instrument) .station-lamp { display:none; }
+  .moon-stage:has(.instrument) .station strong { font-size:clamp(.78rem,3.7vw,1.3rem); }
+  .moon-stage:has(.instrument) .station { padding:.6rem 0; border-width:2px; }
+  .moon-stage:has(.instrument) .station.lit { background:#ffcb4f; }
+  .moon-stage:has(.instrument) .station.lit strong::before { content:""; }
+  .moon-stage:has(.instrument) .staff-wrap { top:auto; left:0; width:47%; bottom:24%; }
+  .instrument { --axis:62%; }
+  .challenge .instrument img { width:clamp(16rem,75cqh,185cqw); }
+  .challenge .tone-hole:is(.left,.right)::before { width:min(4cqh,11cqw); }
+}
+@media(max-height:500px) {
+  .moon-stage:has(.instrument) .station-map { margin:0; width:44%; }
+  .moon-stage:has(.instrument) .staff-wrap { top:0; left:33%; width:26%; }
+  .moon-stage:has(.instrument) .notation-container svg { max-height:26dvh; }
+  .planet-tip-fingers .instrument { height:55dvh; }
 }

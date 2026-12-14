@@ -1,6 +1,7 @@
 (() => {
   globalThis.AirRecorderMissionCopy = {
     zh: {
+      thumbBack: "背面拇指孔",
       fingerTarget: "按出 {note}", follow: "跟著金框按孔。",
       game: "星圖修理站", enter: "出發修理星圖", map: "選擇星球", repair: "訊號月球", closeHint: "關閉提示",
       learn: "音符星", fingering: "指法星", identify: "猜音星", staff: "讀譜星",
@@ -18,6 +19,7 @@
       fingerCancel: "改吹奏", finish: "完成", smallGuide: "● 按住　○ 放開　◐ 半孔"
     },
     en: {
+      thumbBack: "Back thumb",
       fingerTarget: "Finger {note}", follow: "Tap the gold rings.",
       game: "Star Map Repair", enter: "Start the mission", map: "Choose a planet", repair: "Signal Moon", closeHint: "Close tips",
       learn: "Note Planet", fingering: "Fingering Planet", identify: "Mystery Planet", staff: "Staff Planet",
